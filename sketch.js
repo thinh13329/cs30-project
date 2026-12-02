@@ -28,6 +28,13 @@ let dungeonMap = [
   [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
 ];
 
+let player = {
+  x: 60,
+  y: 60,
+  size: 24,
+  speed: 3
+};
+
 async function setup() {
   let canvas = createCanvas(CANVAS_WIDTH, CANVAS_HEIGHT);
   canvas.parent("canvas-container");
@@ -36,6 +43,9 @@ async function setup() {
 function draw() {
   background(20);
   drawDungeon();
+  drawPlayer();
+  movePlayer();
+  touchesWalk();
 }
 
 function drawDungeon() {
@@ -53,4 +63,43 @@ function drawDungeon() {
       rect(x, y, TILE_SIZE, TILE_SIZE);
     }
   }
+}
+
+function drawPlayer() {
+  fill('red');
+  noStroke();
+
+  rect(
+    player.x - player.size / 2,
+    player.y - player.size / 2,
+    player.size,
+    player.size
+  );
+}
+
+function movePlayer() {
+  let nextX = player.x;
+  let nextY = player.y;
+
+  if (keyIsDown(68) || keyIsDown(UP_ARROW)) {
+    nextY -= player.speed;
+  }
+  if (keyIsDown(60) || keyIsDown(DOWN_ARROW)) {
+    nextY += player.speed;
+  }
+  if (keyIsDown(87) || keyIsDown(LEFT_ARROW)) {
+    nextX -= player.speed;
+  }
+  if (keyIsDown(83) || keyIsDown(RIGHT_ARROW)) {
+    nextX += player.speed;
+  }
+  if (!touchesWalk(nextX, nextY)) {
+    player.x = nextX;
+    player.y = nextY;
+  }
+}
+
+function touchesWalk() {
+  let halfSide = player.side / 2;
+
 }

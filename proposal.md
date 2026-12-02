@@ -12,7 +12,7 @@ I'm going to make Dungeon Escape. It is 2D top-down adventure game where the pla
 - Collision detection between the player and walls.
 - A key collection system.
 - A locked exit door.
-- Enemies that move around the dungeon.
+- Sound effects and background music.
 - Collision detection between the player and enemies.
 - Start, Playing, Game Over, and Victory states.
 
@@ -21,6 +21,6 @@ I'm going to make Dungeon Escape. It is 2D top-down adventure game where the pla
 - Multiple dungeon levels.
 - A health system.
 - Coins and treasures chests.
-- Sound effects and background music.
+- Enemies that move around the dungeon. 
 - A mini-map.
 - Diffrent types of enemies.
