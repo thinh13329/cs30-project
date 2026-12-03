@@ -101,5 +101,16 @@ function movePlayer() {
 
 function touchesWalk() {
   let halfSide = player.side / 2;
-
+  let leftCol = floor((x - halfSide) / TILE_SIZE);
+  let rightCol = floor((x + halfSide) / TILE_SIZE);
+  let topRow = floor((y - halfSide) / TILE_SIZE);
+  let bottomRow = floor((y + halfSide) / TILE_SIZE);
+  for (let row = topRow; row < bottomRow; row++) {
+    for (let col = leftCol; col < rightCol; col++) {
+      if(row < 0 || row >= dungeonMap.length || col < 0 || col > dungeonMap.length || dungeonMap[row][col] === 1) {
+        return true;
+      }
+    }
+  }
+  return false;
 }
