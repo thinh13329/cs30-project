@@ -45,7 +45,6 @@ function draw() {
   drawDungeon();
   drawPlayer();
   movePlayer();
-  touchesWalk();
 }
 
 function drawDungeon() {
@@ -77,20 +76,24 @@ function drawPlayer() {
   );
 }
 
+
 function movePlayer() {
   let nextX = player.x;
   let nextY = player.y;
-
-  if (keyIsDown(68) || keyIsDown(UP_ARROW)) {
+  // Move Up
+  if (keyIsDown(87) || keyIsDown(UP_ARROW)) {
     nextY -= player.speed;
   }
-  if (keyIsDown(60) || keyIsDown(DOWN_ARROW)) {
+  // Move Down
+  if (keyIsDown(83) || keyIsDown(DOWN_ARROW)) {
     nextY += player.speed;
   }
-  if (keyIsDown(87) || keyIsDown(LEFT_ARROW)) {
+  // Move Left
+  if (keyIsDown(65) || keyIsDown(LEFT_ARROW)) {
     nextX -= player.speed;
   }
-  if (keyIsDown(83) || keyIsDown(RIGHT_ARROW)) {
+  // Move Right
+  if (keyIsDown(68) || keyIsDown(RIGHT_ARROW)) {
     nextX += player.speed;
   }
   if (!touchesWalk(nextX, nextY)) {
@@ -99,18 +102,25 @@ function movePlayer() {
   }
 }
 
-function touchesWalk() {
-  let halfSide = player.side / 2;
+
+function touchesWalk(x, y) {
+  let halfSide = player.size / 2;
   let leftCol = floor((x - halfSide) / TILE_SIZE);
   let rightCol = floor((x + halfSide) / TILE_SIZE);
   let topRow = floor((y - halfSide) / TILE_SIZE);
   let bottomRow = floor((y + halfSide) / TILE_SIZE);
-  for (let row = topRow; row < bottomRow; row++) {
-    for (let col = leftCol; col < rightCol; col++) {
-      if(row < 0 || row >= dungeonMap.length || col < 0 || col > dungeonMap.length || dungeonMap[row][col] === 1) {
+  for (let row = topRow; row <= bottomRow; row++) {
+    for (let col = leftCol; col <= rightCol; col++) {
+      if (
+          row < 0 ||
+          row >= dungeonMap.length ||
+            col < 0 ||
+            col >= dungeonMap[row].length ||
+            dungeonMap[row][col] === 1
+            ) {
         return true;
       }
     }
   }
-  return false;
+    return false;
 }
