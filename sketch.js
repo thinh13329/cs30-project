@@ -35,6 +35,15 @@ let player = {
   speed: 3
 };
 
+let key = {
+  x: 540,
+  y: 540,
+  size: 16,
+  collected: false,
+};
+
+let hasKey = false;
+
 async function setup() {
   let canvas = createCanvas(CANVAS_WIDTH, CANVAS_HEIGHT);
   canvas.parent("canvas-container");
@@ -45,6 +54,8 @@ function draw() {
   drawDungeon();
   drawPlayer();
   movePlayer();
+  drawKey();
+  collectKey();
 }
 
 function drawDungeon() {
@@ -76,12 +87,11 @@ function drawPlayer() {
   );
 }
 
-
 function movePlayer() {
   let nextX = player.x;
   let nextY = player.y;
   // Move Up
-  if (keyIsDown(87) || keyIsDown(UP_ARROW)) {
+  if (key === 'w' || keyIsDown(UP_ARROW)) {
     nextY -= player.speed;
   }
   // Move Down
@@ -102,7 +112,6 @@ function movePlayer() {
   }
 }
 
-
 function touchesWalk(x, y) {
   let halfSide = player.size / 2;
   let leftCol = floor((x - halfSide) / TILE_SIZE);
@@ -111,16 +120,26 @@ function touchesWalk(x, y) {
   let bottomRow = floor((y + halfSide) / TILE_SIZE);
   for (let row = topRow; row <= bottomRow; row++) {
     for (let col = leftCol; col <= rightCol; col++) {
-      if (
-          row < 0 ||
-          row >= dungeonMap.length ||
-            col < 0 ||
-            col >= dungeonMap[row].length ||
-            dungeonMap[row][col] === 1
-            ) {
+      if (row < 0 || row >= dungeonMap.length || col < 0 || col >= dungeonMap[row].length || dungeonMap[row][col] === 1) {
         return true;
       }
     }
   }
-    return false;
+  return false;
+}
+
+function drawKey() {
+  if(!key.collected) {
+    fill('yellow');
+    noStroke();
+    circle(key.x, key.y, key.size);
+  }
+}
+
+function collectKey() {
+  let distanceToKey = dist(player.x, player.y, key.x, key.y);
+  if (distanceToKey < player.size) {
+    key.collected = true;
+    hasKey = true;
+  }
 }
