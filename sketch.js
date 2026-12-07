@@ -42,6 +42,12 @@ let key = {
   collected: false,
 };
 
+let exitDoor = {
+  x: 540,
+  y: 60,
+  size: 30
+};
+
 let hasKey = false;
 
 async function setup() {
@@ -91,19 +97,19 @@ function movePlayer() {
   let nextX = player.x;
   let nextY = player.y;
   // Move Up
-  if (key === 'w' || keyIsDown(UP_ARROW)) {
+  if (keyIsDown('w') || keyIsDown(UP_ARROW)) {
     nextY -= player.speed;
   }
   // Move Down
-  if (keyIsDown(83) || keyIsDown(DOWN_ARROW)) {
+  if (keyIsDown('s') || keyIsDown(DOWN_ARROW)) {
     nextY += player.speed;
   }
   // Move Left
-  if (keyIsDown(65) || keyIsDown(LEFT_ARROW)) {
+  if (keyIsDown('a') || keyIsDown(LEFT_ARROW)) {
     nextX -= player.speed;
   }
   // Move Right
-  if (keyIsDown(68) || keyIsDown(RIGHT_ARROW)) {
+  if (keyIsDown('d') || keyIsDown(RIGHT_ARROW)) {
     nextX += player.speed;
   }
   if (!touchesWalk(nextX, nextY)) {
@@ -142,4 +148,9 @@ function collectKey() {
     key.collected = true;
     hasKey = true;
   }
+}
+
+function drawExitDoor() {
+  fill('orange');
+  
 }
