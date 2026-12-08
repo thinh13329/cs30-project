@@ -50,6 +50,8 @@ let exit = {
 
 let hasKey = false;
 
+let currentLevel = 1;
+
 async function setup() {
   let canvas = createCanvas(CANVAS_WIDTH, CANVAS_HEIGHT);
   canvas.parent("canvas-container");
@@ -173,8 +175,29 @@ function checkExit() {
   if (distanceToExit < player.size / 2 + exit.size / 2) {
     if (hasKey) {
       console.log("Level completed!");
-    } else {
+    } 
+    else {
       console.log("You need the key!");
     }
   }
+}
+
+function nextLevel() {
+  currentLevel++;
+  if (currentLevel > 3) {
+    console.log("YOU WIN !");
+    return;
+  }
+  
+  //reset player position
+  player.x = 60;
+  player.y = 60;
+  
+  //reset key
+  key.x = 540;
+  key.y = 540;
+  key.collected = false;
+  hasKey = false;
+
+  console.log("lvl");
 }
