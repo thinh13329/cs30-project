@@ -42,7 +42,7 @@ let key = {
   collected: false,
 };
 
-let exitDoor = {
+let exit = {
   x: 540,
   y: 60,
   size: 30
@@ -62,6 +62,8 @@ function draw() {
   movePlayer();
   drawKey();
   collectKey();
+  drawExit();
+  checkExit();
 }
 
 function drawDungeon() {
@@ -150,7 +152,29 @@ function collectKey() {
   }
 }
 
-function drawExitDoor() {
-  fill('orange');
-  
+function drawExit() {
+  fill('green');
+  noStroke();
+  rect(
+    exit.x - exit.size / 2,
+    exit.y - exit.size / 2,
+    exit.size,
+    exit.size
+  );
+}
+
+function checkExit() {
+  let distanceToExit = dist(
+    player.x,
+    player.y,
+    exit.x,
+    exit.y
+  );
+  if (distanceToExit < player.size / 2 + exit.size / 2) {
+    if (hasKey) {
+      console.log("Level completed!");
+    } else {
+      console.log("You need the key!");
+    }
+  }
 }
