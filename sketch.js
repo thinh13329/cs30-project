@@ -52,6 +52,9 @@ let hasKey = false;
 
 let currentLevel = 1;
 
+let gameSound;
+let escapeSound;
+
 async function setup() {
   let canvas = createCanvas(CANVAS_WIDTH, CANVAS_HEIGHT);
   canvas.parent("canvas-container");
