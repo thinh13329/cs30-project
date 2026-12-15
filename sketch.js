@@ -10,7 +10,47 @@ const CANVAS_HEIGHT = 600;
 
 const TILE_SIZE = 40;
 
-let dungeonMap = [
+let dungeonMaps = [map1, map2, map3];
+
+let dungeonMap = [0];
+
+let map1 = [
+  [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+  [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1],
+  [1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1],
+  [1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1],
+  [1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1],
+  [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1],
+  [1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1],
+  [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1],
+  [1, 1, 1, 1, 0, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1],
+  [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1],
+  [1, 0, 1, 0, 0, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1],
+  [1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1],
+  [1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1],
+  [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+  [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+];
+
+let map2 = [
+  [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+  [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1],
+  [1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1],
+  [1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1],
+  [1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1],
+  [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1],
+  [1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1],
+  [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1],
+  [1, 1, 1, 1, 0, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1],
+  [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1],
+  [1, 0, 1, 0, 0, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1],
+  [1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1],
+  [1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1],
+  [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+  [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+];
+
+let map3 = [
   [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
   [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1],
   [1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1],
@@ -72,11 +112,11 @@ function draw() {
 }
 
 function drawDungeon() {
-  for (let row = 0; row < dungeonMap.length; row++) {
-    for (let col = 0; col < dungeonMap[row].length; col++) {
+  for (let row = 0; row < dungeonMaps.length; row++) {
+    for (let col = 0; col < dungeonMaps[row].length; col++) {
       let x = col * TILE_SIZE;
       let y = row * TILE_SIZE;
-      if (dungeonMap[row][col] === 1) {
+      if (dungeonMaps[row][col] === 1) {
         fill(90);
       }
       else {
@@ -133,7 +173,7 @@ function touchesWalk(x, y) {
   let bottomRow = floor((y + halfSide) / TILE_SIZE);
   for (let row = topRow; row <= bottomRow; row++) {
     for (let col = leftCol; col <= rightCol; col++) {
-      if (row < 0 || row >= dungeonMap.length || col < 0 || col >= dungeonMap[row].length || dungeonMap[row][col] === 1) {
+      if (row < 0 || row >= dungeonMaps.length || col < 0 || col >= dungeonMaps[row].length || dungeonMaps[row][col] === 1) {
         return true;
       }
     }
@@ -191,6 +231,9 @@ function nextLevel() {
     console.log("YOU WIN !");
     return;
   }
+
+  //change map dungeon
+  dungeonMap = dungeonMaps[currentLevel - 1];
   
   //reset player position
   player.x = 60;
@@ -202,5 +245,5 @@ function nextLevel() {
   key.collected = false;
   hasKey = false;
 
-  console.log("lvl");
+  console.log("lvl" + currentLevel);
 }
