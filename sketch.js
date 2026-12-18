@@ -10,7 +10,7 @@ const CANVAS_HEIGHT = 600;
 
 const TILE_SIZE = 40;
 
-let map1 = [
+let map2 = [
   [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
   [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
   [1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1],
@@ -28,7 +28,7 @@ let map1 = [
   [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
 ];
 
-let map2 = [
+let map1 = [
   [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
   [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1],
   [1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1],
@@ -215,13 +215,8 @@ function checkExit() {
     exit.x,
     exit.y
   );
-  if (distanceToExit < player.size / 2 + exit.size / 2) {
-    if (hasKey) {
-      console.log("Level completed!");
-    } 
-    else {
-      console.log("You need the key!");
-    }
+  if (distanceToExit < player.size / 2 + exit.size / 2 && hasKey) {
+    nextLevel();
   }
 }
 
