@@ -95,6 +95,8 @@ let currentLevel = 1;
 let gameSound;
 let escapeSound;
 
+let gameState = "playing";
+
 async function setup() {
   let canvas = createCanvas(CANVAS_WIDTH, CANVAS_HEIGHT);
   canvas.parent("canvas-container");
@@ -102,6 +104,10 @@ async function setup() {
 
 function draw() {
   background(20);
+if (gameState === "victory") {
+  drawVictory();
+  return;
+}
   drawDungeon();
   drawPlayer();
   movePlayer();
@@ -223,7 +229,7 @@ function checkExit() {
 function nextLevel() {
   currentLevel++;
   if (currentLevel > 3) {
-    console.log("YOU WIN !");
+    gameState = "victory";
     return;
   }
 
@@ -241,4 +247,15 @@ function nextLevel() {
   hasKey = false;
 
   console.log("lvl: "  + currentLevel);
+}
+
+function drawVictory() {
+  background(20);
+  fill("gold");
+  textAlign(CENTER, CENTER);
+  textSize(50);
+  text("YOU WIN!", width / 2, height / 2 - 40);
+  fill("white");
+  textSize(22);
+  text("You escaped all 3 dungeons!", width / 2, height / 2 + 20);
 }
