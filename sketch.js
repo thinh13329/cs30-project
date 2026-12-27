@@ -97,6 +97,12 @@ let escapeSound;
 
 let gameState = "playing";
 
+let enemy = {
+  x: 300,
+  y: 300,
+  size: 25
+};
+
 async function setup() {
   let canvas = createCanvas(CANVAS_WIDTH, CANVAS_HEIGHT);
   canvas.parent("canvas-container");
@@ -110,6 +116,8 @@ if (gameState === "victory") {
 }
   drawDungeon();
   drawPlayer();
+  drawLevel();
+  drawEnemy();
   movePlayer();
   drawKey();
   collectKey();
@@ -258,4 +266,23 @@ function drawVictory() {
   fill("white");
   textSize(22);
   text("You escaped all 3 dungeons!", width / 2, height / 2 + 20);
+}
+
+function drawLevel() {
+  fill("white");
+  noStroke();
+  textSize(20);
+  textAlign(LEFT, TOP);
+  text("LEVEL " + currentLevel, 15, 15);
+}
+
+function drawEnemy() {
+  fill("purple");
+  noStroke();
+  rect(
+    enemy.x - enemy.size / 2,
+    enemy.y - enemy.size / 2,
+    enemy.size,
+    enemy.size
+  );
 }
