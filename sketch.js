@@ -100,7 +100,8 @@ let gameState = "playing";
 let enemy = {
   x: 300,
   y: 300,
-  size: 25
+  size: 25,
+  speed: 2
 };
 
 async function setup() {
@@ -118,6 +119,7 @@ if (gameState === "victory") {
   drawPlayer();
   drawLevel();
   drawEnemy();
+  moveEnemy();
   movePlayer();
   drawKey();
   collectKey();
@@ -179,8 +181,8 @@ function movePlayer() {
   }
 }
 
-function touchesWalk(x, y) {
-  let halfSide = player.size / 2;
+function touchesWalk(x, y, size = player.size) {
+  let halfSide = size / 2;
   let leftCol = floor((x - halfSide) / TILE_SIZE);
   let rightCol = floor((x + halfSide) / TILE_SIZE);
   let topRow = floor((y - halfSide) / TILE_SIZE);
@@ -285,4 +287,14 @@ function drawEnemy() {
     enemy.size,
     enemy.size
   );
+}
+
+function moveEnemy() {
+  let nextX = enemy.x + enemy.speed;
+  if (touchesWalk(nextX, enemy.y, enemy.size)) {
+    enemy.speed *= -1;
+  }
+  else {
+    enemy.x = nextX;
+  }
 }
