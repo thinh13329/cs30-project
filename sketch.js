@@ -111,10 +111,14 @@ async function setup() {
 
 function draw() {
   background(20);
-if (gameState === "victory") {
-  drawVictory();
-  return;
-}
+  if (gameState === "victory") {
+    drawVictory();
+    return;
+  }
+  if (gameState === "gameover") {
+    drawGameOver();
+    return;
+  }
   drawDungeon();
   drawPlayer();
   drawLevel();
@@ -125,6 +129,7 @@ if (gameState === "victory") {
   collectKey();
   drawExit();
   checkExit();
+  checkEnemyCollision();
 }
 
 function drawDungeon() {
@@ -297,4 +302,27 @@ function moveEnemy() {
   else {
     enemy.x = nextX;
   }
+}
+
+function checkEnemyCollision() {
+  let distance = dist(
+    player.x,
+    player.y,
+    enemy.x,
+    enemy.y
+  );
+  if (distance < (player.size + enemy.size) / 2) {
+    gameState = "gameover";
+  }
+}
+
+function drawGameOver() {
+  background(20);
+  fill("red");
+  textAlign(CENTER, CENTER);
+  textSize(50);
+  text("GAME OVER", width / 2, height / 2 - 30);
+  fill("white");
+  textSize(20);
+  text("You were caught by an enemy!", width / 2, height / 2 + 30);
 }
