@@ -75,7 +75,7 @@ let player = {
   speed: 3
 };
 
-let key = {
+let dungeonkey = {
   x: 540,
   y: 540,
   size: 16,
@@ -203,17 +203,17 @@ function touchesWalk(x, y, size = player.size) {
 }
 
 function drawKey() {
-  if(!key.collected) {
+  if(!dungeonkey.collected) {
     fill('yellow');
     noStroke();
-    circle(key.x, key.y, key.size);
+    circle(dungeonkey.x, dungeonkey.y, dungeonkey.size);
   }
 }
 
 function collectKey() {
-  let distanceToKey = dist(player.x, player.y, key.x, key.y);
+  let distanceToKey = dist(player.x, player.y, dungeonkey.x, dungeonkey.y);
   if (distanceToKey < player.size) {
-    key.collected = true;
+    dungeonkey.collected = true;
     hasKey = true;
   }
 }
@@ -256,9 +256,9 @@ function nextLevel() {
   player.y = 60;
   
   //reset key
-  key.x = 540;
-  key.y = 540;
-  key.collected = false;
+  dungeonkey.x = 540;
+  dungeonkey.y = 540;
+  dungeonkey.collected = false;
   hasKey = false;
 
   console.log("lvl: "  + currentLevel);
@@ -321,8 +321,30 @@ function drawGameOver() {
   fill("red");
   textAlign(CENTER, CENTER);
   textSize(50);
-  text("GAME OVER", width / 2, height / 2 - 30);
+  text("GAME OVER", width / 2, height / 2 - 50);
   fill("white");
   textSize(20);
-  text("You were caught by an enemy!", width / 2, height / 2 + 30);
+  text("Press R to Restart", width / 2, height / 2 + 20);
+}
+
+function restartGame() {
+  currentLevel = 1;
+  dungeonMap = dungeonMaps[0];
+  player.x = 60;
+  player.y = 60;
+  enemy.x = 300;
+  enemy.y = 300;
+  enemy.speed = 2;
+  key.collected = false;
+  hasKey = false;
+  gameState = "playing";
+}
+
+function keyPressed() {
+  if (gameState === "gameover" && key === 'r') {
+    restartGame();
+  }
+  if (gameState === "victory" && key === 'r') {
+    restartGame();
+  }
 }
