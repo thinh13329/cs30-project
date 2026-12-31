@@ -254,6 +254,10 @@ function nextLevel() {
   //reset player position
   player.x = 60;
   player.y = 60;
+
+  enemy.x = 300;
+  enemy.y = 300;
+  enemy.speed = 2 + (currentLevel - 1) * 0.5;
   
   //reset key
   dungeonkey.x = 540;
@@ -279,8 +283,16 @@ function drawLevel() {
   fill("white");
   noStroke();
   textSize(20);
-  textAlign(LEFT, TOP);
-  text("LEVEL " + currentLevel, 15, 15);
+  textAlign(LEFT);
+  text("Level: " + currentLevel, 20, 30);
+  if (hasKey) {
+    fill("yellow");
+    text("Key: Collected", 20, 55);
+  } 
+  else {
+    fill("white");
+    text("Key: Not collected", 20, 55);
+  }
 }
 
 function drawEnemy() {
