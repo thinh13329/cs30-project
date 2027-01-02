@@ -95,7 +95,7 @@ let currentLevel = 1;
 let gameSound;
 let escapeSound;
 
-let gameState = "playing";
+let gameState = "start";
 
 let enemy = {
   x: 300,
@@ -111,6 +111,10 @@ async function setup() {
 
 function draw() {
   background(20);
+  if (gameState === "start") {
+    drawStartScreen();
+    return;
+  }
   if (gameState === "victory") {
     drawVictory();
     return;
@@ -130,6 +134,7 @@ function draw() {
   drawExit();
   checkExit();
   checkEnemyCollision();
+  drawControls();
 }
 
 function drawDungeon() {
@@ -242,11 +247,12 @@ function checkExit() {
 }
 
 function nextLevel() {
-  currentLevel++;
-  if (currentLevel > 3) {
+  if (currentLevel === 3) {
     gameState = "victory";
     return;
   }
+
+  currentLevel++;
 
   //change map dungeon
   dungeonMap = dungeonMaps[currentLevel - 1];
@@ -353,10 +359,33 @@ function restartGame() {
 }
 
 function keyPressed() {
-  if (gameState === "gameover" && key === 'r') {
+  // Start game
+  if (gameState === "start" && key === ' ') {
+    gameState = "playing";
+  }
+  // Restart after over or victory
+  if (gameState === "gameover" || gameState === "victory" && key === 'r') {
     restartGame();
   }
-  if (gameState === "victory" && key === 'r') {
-    restartGame();
-  }
+}
+
+function drawControls() {
+  fill("white");
+  noStroke();
+  textSize(14);
+  textAlign(LEFT);
+  text("Move: WASD / Arrow Keys", 20, height - 20);
+}
+
+function drawStartScreen() {
+  background(20);
+  fill("yellow");
+  textAlign(CENTER, CENTER);
+  textSize(50);
+  text("DUNGEON ESCAPE", width / 2, height / 2 - 80);
+  fill("white");
+  textSize(22);
+  text("Collect the key and find the exit!", width / 2, height / 2);
+  textSize(18);
+  text("Press SPACE to Start", width / 2, height / 2 + 70);
 }
